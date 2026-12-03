@@ -8,7 +8,7 @@ Threshold-governed lawful disclosure of client data linked to tokenised securiti
 
 Swiss banking secrecy binds people, not data. When client data linked to tokens sits on infrastructure no bank controls, the question becomes who holds the keys. This project encrypts the link between token addresses and client identities under a key that no single party holds. A record opens only when a threshold of independent Swiss custodians each confirm a documented legal ground, and every opening is logged.
 
-The design follows the working paper *Banking Secrecy as Code: Threshold decryption and due-process disclosure for tokenised securities* by Robin Gregory Lefebvre (November 2026), included in [docs/paper/](docs/paper/) as PDF and Word files.
+The design follows the working paper *Banking Secrecy as Code: Split Keys, Post-Quantum Sealing and Due-Process Disclosure for Client Data Linked to Tokenised Securities* by Robin Lefebvre, included in [docs/paper/](docs/paper/) as PDF and Word files, with the provisions it cites in full in French. It is an ongoing working paper, updated as regulation and technology evolve.
 
 ## Goal
 
@@ -126,4 +126,4 @@ Code and documentation are licensed under the [Apache License 2.0](LICENSE). The
 
 ## Author
 
-Robin Gregory Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)
+Robin Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)
