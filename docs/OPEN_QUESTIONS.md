@@ -11,8 +11,10 @@ This list is meant to be read before each milestone. Items are removed only when
 
 ## Technical
 
-- Art. 47 BankG never expires, while encryption weakens over decades. Post-quantum encryption for anything stored long term, and ciphertexts off-chain with only commitments on-chain.
-- The threshold library must be selected and its audit status confirmed before any pilot.
+- Art. 47 BankG never expires, while encryption weakens over decades. The pilot seals shares with X25519 and ML-KEM-768 combined, and keeps ciphertexts off-chain with only hashes on-chain. The records themselves use AES-256, which is considered to resist quantum attacks.
+- Library chosen for the pilot: Privy's Shamir library (audited by Cure53 and Zellic in 2023). Its current version 0.0.4 includes a later change recommended by Cure53; whether that change itself was re-audited should be confirmed with Privy.
+- Verifiable secret sharing would identify a custodian that returns a wrong share; the pilot only detects that the opening failed.
+- With Shamir, the authority briefly holds the key of the record it requested. Threshold decryption would avoid that, at the cost of a heavier, less proven library.
 - Re-sharing when a custodian leaves, merges or loses independence.
 - Metadata (number and timing of records) can reveal client relationships.
 

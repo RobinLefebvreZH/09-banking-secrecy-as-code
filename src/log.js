@@ -26,6 +26,18 @@ export class DisclosureLog {
     return entry;
   }
 
+  // Rebuilds a log from stored entries, refusing a chain that does not verify.
+  static from(entries) {
+    if (!DisclosureLog.verify(entries)) throw new Error('The stored disclosure log does not verify: it was altered');
+    const log = new DisclosureLog();
+    log.#entries = entries.map((e) => Object.freeze({ ...e }));
+    return log;
+  }
+
+  head() {
+    return this.#entries.at(-1)?.hash ?? null;
+  }
+
   entries() {
     return [...this.#entries];
   }

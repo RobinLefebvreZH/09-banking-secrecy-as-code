@@ -4,9 +4,20 @@
   "description": "Threshold-governed lawful disclosure of client data linked to tokenised securities (Art. 47 BankG).",
   "license": "Apache-2.0",
   "author": "Robin Gregory Lefebvre (https://github.com/RobinLefebvreZH)",
-  "repository": { "type": "git", "url": "https://github.com/RobinLefebvreZH/09-banking-secrecy-as-code.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RobinLefebvreZH/09-banking-secrecy-as-code.git"
+  },
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js test/js/*.test.js",
+    "ui": "node --env-file-if-exists=.env app/start.js"
+  },
+  "dependencies": {
+    "shamir-secret-sharing": "0.0.4"
+  }
 }

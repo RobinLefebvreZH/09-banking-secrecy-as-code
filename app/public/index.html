@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>Banking Secrecy as Code Pilot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <span class="name">Banking Secrecy as Code Pilot</span>
+    <nav><a href="#public">public view</a><a href="#institution">institution</a><a href="#authority">authority</a><a href="#custodians">custodians</a><a href="#log">log</a></nav>
+  </header>
+
+  <main>
+    <p class="lead">Who is behind a token address stays encrypted. Each record has its own key, split between five independent custodians; three must agree that a Swiss authority asked on a valid legal ground before one record opens. <span class="q">Every opening is logged, and the log is anchored on Sepolia.</span></p>
+    <p class="sub">Art. 47 BankG · Shamir 3 of 5 · X25519 + ML-KEM-768 · Sepolia test network · synthetic data only · not audited</p>
+
+    <section id="public">
+      <h2>Public view</h2>
+      <p class="quiet">What anyone can see on Sepolia: hashes. No name, no address, no legal ground.</p>
+      <table id="public-table">
+        <thead><tr><th>Kind</th><th>SHA-256</th><th>Anchored</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="line spaced"><button id="verify">verify the local files against the chain</button><button id="anchor-missing">anchor missing hashes</button></div>
+      <p id="public-status" class="status" role="status"></p>
+    </section>
+
+    <section id="institution">
+      <h2>Institution</h2>
+      <p class="quiet">Creates the encrypted record. The key is split and sealed to the custodians at once; the institution keeps no copy of it. Synthetic data only.</p>
+      <form id="record-form">
+        <label>Token address<input id="r-address" value="0xD629Fe69B0a3B8Fce5f190f690B3E8E81179cBf9" spellcheck="false"></label>
+        <label>Name<input id="r-name" value="Test Person A (synthetic)"></label>
+        <label>Birth date<input id="r-birth" value="1980-01-01"></label>
+        <label>Domicile<input id="r-domicile" value="Zurich"></label>
+        <div class="row"><button type="submit">create encrypted record</button></div>
+      </form>
+      <table id="record-table" hidden>
+        <thead><tr><th>Token address</th><th>Record</th><th>SHA-256</th><th>Anchored</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="institution-status" class="status" role="status"></p>
+    </section>
+
+    <section id="authority">
+      <h2>Authority</h2>
+      <p class="quiet">One request opens one record. Foreign authorities must go through administrative or mutual legal assistance decided in Switzerland: the custodians refuse them.</p>
+      <form id="request-form">
+        <label>Token address<select id="q-address"></select></label>
+        <label>Legal ground<select id="q-basis"></select></label>
+        <label>Decision reference<input id="q-ref" value="TEST-2026-001"></label>
+        <label>Notify the client after (optional)<input id="q-notify" placeholder="YYYY-MM-DD"></label>
+        <label class="check row"><input id="q-foreign" type="checkbox">sent by a foreign authority (to see the refusal)</label>
+        <div class="row"><button type="submit">send request</button></div>
+      </form>
+      <p id="authority-status" class="status" role="status"></p>
+      <dl id="identity" class="figures identity" hidden></dl>
+    </section>
+
+    <section id="custodians">
+      <h2>Custodians</h2>
+      <p class="quiet">Each custodian checks the form of the request, not its merits, and must release on a valid one. Releasing opens its own key share and seals it to the authority, for this request only.</p>
+      <p id="no-requests" class="quiet">No request yet.</p>
+      <table id="request-table" hidden>
+        <thead><tr><th>Request</th><th>Ground</th><th>Authority</th><th>Custodians</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="custodian-status" class="status" role="status"></p>
+    </section>
+
+    <section id="log">
+      <h2>Disclosure log</h2>
+      <p class="quiet">Append-only and hash-chained: each entry commits to the previous one. No decrypted data in it.</p>
+      <p id="no-log" class="quiet">No opening yet.</p>
+      <table id="log-table" hidden>
+        <thead><tr><th>#</th><th>Ground</th><th>Custodians</th><th>Opened</th><th>Notify after</th><th>SHA-256</th><th>Anchored</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Art. 47 BankG, Art. 263 and 265 StPO, Art. 9 and 11a GwG, Art. 29 FINMAG and Art. 6, 8 and 22 DSG in full, in German and French: docs/LEGAL_BASIS.md.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

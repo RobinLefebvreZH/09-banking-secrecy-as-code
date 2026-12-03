@@ -9,10 +9,11 @@ The goal is a working proof of concept that shows the direction has real potenti
 
 ## Phase 1: Sepolia pilot (testnet, synthetic data only)
 
-- Select the threshold library (candidate: Zama threshold-fhe) and confirm its audit status before writing any integration.
-- Five test custodians (3 of 5), each running the validation and release service in a separate container.
-- Encrypted identity records for synthetic clients, ciphertexts off-chain, commitments on Sepolia.
-- Dry run: a simulated production order opens exactly one record; every step appears in the hash-chained log.
+- Done: library chosen (Privy's Shamir library, audited), hybrid sealing with ML-KEM-768, release bound to one request and one authority.
+- Done: five test custodians (3 of 5) in one local interface, each with its own key file.
+- Done: encrypted records off-chain, hashes of records and of the log anchored on Sepolia (`HashAnchor`).
+- Done: dry run in the tests and the interface: a valid Swiss request opens exactly one record, a foreign one is refused, and every opening appears in the hash-chained log.
+- To do: a short pilot report in `docs/`, then custodians in separate processes or machines.
 
 **Gate 1:** all tests green in CI, no personal data anywhere, a short pilot report added to `docs/`.
 
