@@ -1,0 +1,7 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contracts": {
+    "hashAnchor": "0x2dcae86d299a36ecab4e775b85df9f24b5cb21cf"
+  }
+}
