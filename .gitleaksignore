@@ -1,0 +1,4 @@
+# One finding only, in one past commit: a public synthetic Sepolia test address after the word
+# "tokenAddress" in test/records.test.js, read by the generic rule as a token. Not a secret.
+# The line was rewritten in the next commit; the entry stays because the scan covers all history.
+98963356f0d4bd31163fd80e13253d4b2344ff05:test/records.test.js:generic-api-key:12
